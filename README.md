@@ -1,52 +1,25 @@
-<p align="center">
-  <a href="https://venkateswara-sahu.vercel.app/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-      <img alt="Venkateswara Sahu — V/S · AI Systems That Don't Fail Silently" src="./assets/hero-light.svg" width="100%" />
-    </picture>
-  </a>
-</p>
+### Hey, I'm Venkateswara Sahu
 
-<p align="center">
-  <a href="https://venkateswara-sahu.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-venkateswara--sahu.vercel.app-B8301F?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://pypi.org/project/vigil-drift/"><img src="https://img.shields.io/pypi/v/vigil-drift?style=flat-square&color=1C1B19&label=vigil-drift" alt="PyPI vigil-drift" /></a>
-  <a href="https://www.linkedin.com/in/venkateswara-sahu/"><img src="https://img.shields.io/badge/LinkedIn-Venkateswara%20Sahu-1C1B19?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://huggingface.co/RiverStead"><img src="https://img.shields.io/badge/Hugging%20Face-RiverStead-1C1B19?style=flat-square&logo=huggingface&logoColor=white" alt="Hugging Face" /></a>
-  <a href="mailto:venkateswarsahu000@gmail.com"><img src="https://img.shields.io/badge/Email-venkateswarsahu000%40gmail.com-1C1B19?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+Applied AI & ML engineer working on LLM tooling, document extraction, and ML reliability. Previously a Generative AI intern at **TransOrg Analytics (Pickl.AI)** (Jan–May 2026).
 
-**Applied AI & ML Engineer.** I build systems designed to catch silent failures — bad SQL queries, unverified OCR tables, uncalibrated drift alerts, and leaky ML pipelines — and publish both where they hold up and where they don't.
-
-- **Previously:** Generative AI Intern at **TransOrg Analytics (Pickl.AI)** (`Jan–May 2026`), leading technical implementation of **F1InsightAI**.
-- **Open Source:** Author of [`vigil-drift`](https://pypi.org/project/vigil-drift/) on PyPI and [**Table Review**](https://github.com/Venkateswara-Sahu/table-review), a local-first financial PDF-to-Excel workbench.
-- **Open To:** Full-time **Applied AI / ML / GenAI** engineering roles across Bengaluru, Hyderabad, Pune, NCR & Remote.
+[Portfolio](https://venkateswara-sahu.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/venkateswara-sahu/) · [PyPI](https://pypi.org/project/vigil-drift/) · [Hugging Face](https://huggingface.co/RiverStead) · [Email](mailto:venkateswarsahu000@gmail.com)
 
 ---
 
-### Five Systems vs. the Silent Failure
+#### Things I've built
 
-| System | Verified Signal & Scope | Stack |
-| :--- | :--- | :--- |
-| **VS.01 · [F1InsightAI](https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot)**<br><sub>[Repo](https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot) · [Tear-Down](https://venkateswara-sahu.vercel.app/work/f1insightai) · [Live Demo](https://huggingface.co/spaces/RiverStead/Text-to-SQL_RAG_Chatbot)</sub> | 9-node LangGraph Text-to-SQL over **701,433** F1 rows (14 TiDB tables, 1950–2024): **39/40 (97.5%)** independent reference matches, dense MRR@7 **0.678 → 0.888**, **5/5** injected invalid-column probe recoveries. | LangGraph · FAISS · TiDB Cloud · Groq · Flask · Docker |
-| **VS.02 · [Vigil (`vigil-drift`)](https://github.com/Venkateswara-Sahu/OWADD)**<br><sub>[Repo](https://github.com/Venkateswara-Sahu/OWADD) · [Tear-Down](https://venkateswara-sahu.vercel.app/work/vigil) · [PyPI](https://pypi.org/project/vigil-drift/) · [Docs](https://venkateswara-sahu.github.io/OWADD/)</sub> | Decomposed Copula-KS (`7.6 ms` at `d=20, n=400`) + Westfall–Young Permutation-Calibrated Edge-Peeling: holds NSL-KDD genuine-null FWER at **3.4%** (500 windows, vs. `98.4%` raw Pearson); lifts CICIDS2017 two-feature Recall@3 **65.0% → 95.0%** (`n=400`, Holm `p < 0.05`). | PyTorch · SciPy · FastAPI · Kafka · Airflow · MLflow |
-| **VS.03 · [Table Review](https://github.com/Venkateswara-Sahu/table-review)**<br><sub>[Repo](https://github.com/Venkateswara-Sahu/table-review) · [Tear-Down](https://venkateswara-sahu.vercel.app/work/table-review)</sub> | Local-first financial PDF→Excel workbench: 4-engine router (`native_fast ~15 ms/pg`, warm Docling + RapidOCR, opt-in VLM), 2× DPR Optical Source Loupe, automatic `Σ / Σ≈ / Σ!` cross-footing, read-only offline Docker worker, `~400` automated tests, `=SUM()` Excel + SHA-256 provenance. | Python 3.12 · FastAPI · Pydantic v2 · SQLAlchemy 2 · Docling · PostgreSQL · Docker |
-| **VS.04 · [P&ID Intelligence](https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System)**<br><sub>[Repo](https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System) · [Tear-Down](https://venkateswara-sahu.vercel.app/work/pid-intelligence)</sub> | YOLOv8s symbol detection + connected-component-guided Tesseract OCR (**~360s → 7s** single-drawing benchmark) + NetworkX spatial graph + **6** deterministic engineering rules + optional LangGraph validation. | YOLOv8 · Tesseract · OpenCV · NetworkX · LangGraph · FastAPI |
-| **VS.05 · [CTR Predictor](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer)**<br><sub>[Repo](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer) · [Tear-Down](https://venkateswara-sahu.vercel.app/work/ctr-predictor) · [Evidence](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer/blob/main/evidence/benchmark.json)</sub> | Audited & discarded leaked v1 scores; rebuilt batch-independent 123-feature pipeline with exact cross-split dedup (`599,971 / 149,994 / 249,987`): **0.7605 ROC AUC** (`95% CI 0.7587–0.7624`), **0.4857** log loss, `184 ms` warm 1-row latency. | LightGBM · XGBoost · Optuna · scikit-learn · Flask |
+- **[Table Review](https://github.com/Venkateswara-Sahu/table-review)** — Local-first financial PDF-to-Excel workbench. Extracts born-digital tables at ~15 ms/page and routes complex scans to a warm Docling + RapidOCR worker or opt-in VLM, with automatic subtotal checks, `=SUM()` Excel exports, and ~400 automated tests. ([write-up](https://venkateswara-sahu.vercel.app/work/table-review))
+- **[Vigil (`vigil-drift`)](https://github.com/Venkateswara-Sahu/OWADD)** — Open-source Python library for label-free ML drift detection and root-cause feature attribution. Cut false drift alerts from 98.4% to 3.4% across 500 stable NSL-KDD windows and lifted top-3 feature recall from 65% to 95% on CICIDS2017 in 7.6 ms, with FastAPI, Kafka, and Airflow integrations. ([PyPI](https://pypi.org/project/vigil-drift/) · [docs](https://venkateswara-sahu.github.io/OWADD/) · [write-up](https://venkateswara-sahu.vercel.app/work/vigil))
+- **[F1InsightAI](https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot)** — 9-node LangGraph Text-to-SQL assistant over 701k Formula 1 rows across 14 TiDB Cloud tables, built during my internship at TransOrg Analytics. Hit 39/40 (97.5%) exact-result accuracy after raising FAISS schema-retrieval MRR@7 from 0.678 to 0.888, with read-only SQL guards and error-guided retries. ([demo](https://huggingface.co/spaces/RiverStead/Text-to-SQL_RAG_Chatbot) · [write-up](https://venkateswara-sahu.vercel.app/work/f1insightai))
+- **[P&ID Document Intelligence](https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System)** — YOLOv8 + OpenCV + Tesseract OCR + NetworkX pipeline turning industrial engineering diagrams into structured Excel parts lists. Connected-component pre-filtering cut single-drawing OCR runtime from ~360s to 7s. ([write-up](https://venkateswara-sahu.vercel.app/work/pid-intelligence))
+- **[CTR Predictor](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer)** — Audited and rebuilt a leak-free 123-feature Criteo click-prediction pipeline on ~1M deduplicated records (0.7605 held-out ROC AUC, 0.4857 log loss with LightGBM, served via Flask). ([write-up](https://venkateswara-sahu.vercel.app/work/ctr-predictor) · [benchmark](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer/blob/main/evidence/benchmark.json))
 
----
+#### Stack
 
-### Engineering Stack
-
-| Domain | Tools & Systems |
-| :--- | :--- |
-| **Agentic & Retrieval** | LangGraph · LangChain · FAISS Schema RAG · Read-Only SQL Guards · Grounded VLM Adapters · Reproducible Eval Harnesses |
-| **Statistical ML & Drift** | PyTorch · SciPy · Decomposed Copula-KS · Westfall–Young Calibration · LightGBM · XGBoost · Optuna |
-| **Document AI & Vision** | Docling + RapidOCR · Native PDF Geometry · YOLOv8 · Connected-Component OCR · OpenCV · NetworkX |
-| **Production Systems** | Python 3.12 · SQL · FastAPI · Flask · Pydantic v2 · SQLAlchemy 2 · PostgreSQL · TiDB Cloud · Docker · Kafka · Airflow · MLflow · pytest · Playwright |
+- **Core:** Python, SQL, PyTorch, scikit-learn, LightGBM, XGBoost, SciPy
+- **AI & Vision:** LangGraph, LangChain, RAG, FAISS, Docling, RapidOCR, YOLOv8, OpenCV, NetworkX
+- **Backend & Infra:** FastAPI, Flask, Pydantic, SQLAlchemy, PostgreSQL, TiDB Cloud, Docker, Kafka, Airflow, MLflow, pytest, Playwright
 
 ---
 
-<p align="center">
-  <sub>V/S · Applied AI &amp; ML Systems · <a href="https://venkateswara-sahu.vercel.app/">venkateswara-sahu.vercel.app</a></sub>
-</p>
+Open to full-time **Applied AI / ML / GenAI** roles (Bengaluru, Hyderabad, Pune, NCR & Remote).
