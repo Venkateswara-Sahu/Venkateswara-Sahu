@@ -17,9 +17,9 @@ Applied AI & ML engineer working on LLM tooling, document extraction, and ML rel
 #### Open-source contributions
 
 <!-- OSS_START -->
+- **[ryukeicii/Mochy-Desktop#40](https://github.com/ryukeicii/Mochy-Desktop/pull/40)** — fix(windows): make native cargo test compile and pass on Windows
 - **[ryukeicii/Mochy-Desktop#41](https://github.com/ryukeicii/Mochy-Desktop/pull/41)** — fix(windows): open URLs via ShellExecuteW so query parameters aren't split at &
 - **[ryukeicii/Mochy-Desktop#42](https://github.com/ryukeicii/Mochy-Desktop/pull/42)** — feat(desktop): enforce single instance and raise existing window on relaunch
-- **[ryukeicii/Mochy-Desktop#40](https://github.com/ryukeicii/Mochy-Desktop/pull/40)** — fix(windows): make native cargo test compile and pass on Windows
 
 *In review:* [gohugoio/hugo#15867](https://github.com/gohugoio/hugo/pull/15867) · [krkn-chaos/krkn-ai#603](https://github.com/krkn-chaos/krkn-ai/pull/603) · [vitessio/vitess#22568](https://github.com/vitessio/vitess/pull/22568) · [vitessio/vitess#22569](https://github.com/vitessio/vitess/pull/22569) · [stratum-mining/stratum#2573](https://github.com/stratum-mining/stratum/pull/2573) · [jaegertracing/jaeger-ui#5070](https://github.com/jaegertracing/jaeger-ui/pull/5070)
 <!-- OSS_END -->
