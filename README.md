@@ -2,7 +2,7 @@
 
 Applied AI & ML engineer working on LLM tooling, document extraction, and ML reliability. Previously a Generative AI intern at **TransOrg Analytics (Pickl.AI)** (Jan–May 2026).
 
-[Portfolio](https://venkateswara-sahu.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/venkateswara-sahu/) · [PyPI](https://pypi.org/project/vigil-drift/) · [Hugging Face](https://huggingface.co/RiverStead) · [Email](mailto:venkateswarsahu000@gmail.com)
+[Portfolio](https://venkateswara-sahu.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/venkateswara-sahu/) · [Dev.to](https://dev.to/venkateswara_sahu) · [PyPI](https://pypi.org/project/vigil-drift/) · [Hugging Face](https://huggingface.co/RiverStead) · [Email](mailto:venkateswarsahu000@gmail.com)
 
 ---
 
@@ -13,6 +13,24 @@ Applied AI & ML engineer working on LLM tooling, document extraction, and ML rel
 - **[F1InsightAI](https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot)** — 9-node LangGraph Text-to-SQL assistant over 701k Formula 1 rows across 14 TiDB Cloud tables, built during my internship at TransOrg Analytics. Hit 39/40 (97.5%) exact-result accuracy after raising FAISS schema-retrieval MRR@7 from 0.678 to 0.888, with read-only SQL guards and error-guided retries. ([demo](https://huggingface.co/spaces/RiverStead/Text-to-SQL_RAG_Chatbot) · [write-up](https://venkateswara-sahu.vercel.app/work/f1insightai))
 - **[P&ID Document Intelligence](https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System)** — YOLOv8 + OpenCV + Tesseract OCR + NetworkX pipeline turning industrial engineering diagrams into structured Excel parts lists. Connected-component pre-filtering cut single-drawing OCR runtime from ~360s to 7s. ([write-up](https://venkateswara-sahu.vercel.app/work/pid-intelligence))
 - **[CTR Predictor](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer)** — Audited and rebuilt a leak-free 123-feature Criteo click-prediction pipeline on ~1M deduplicated records (0.7605 held-out ROC AUC, 0.4857 log loss with LightGBM, served via Flask). ([write-up](https://venkateswara-sahu.vercel.app/work/ctr-predictor) · [benchmark](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer/blob/main/evidence/benchmark.json))
+
+#### Open-source contributions
+
+<!-- OSS_START -->
+- **[ryukeicii/Mochy-Desktop#41](https://github.com/ryukeicii/Mochy-Desktop/pull/41)** — fix(windows): open URLs via ShellExecuteW so query parameters aren't split at &
+- **[ryukeicii/Mochy-Desktop#42](https://github.com/ryukeicii/Mochy-Desktop/pull/42)** — feat(desktop): enforce single instance and raise existing window on relaunch
+- **[ryukeicii/Mochy-Desktop#40](https://github.com/ryukeicii/Mochy-Desktop/pull/40)** — fix(windows): make native cargo test compile and pass on Windows
+
+*In review:* [gohugoio/hugo#15867](https://github.com/gohugoio/hugo/pull/15867) · [krkn-chaos/krkn-ai#603](https://github.com/krkn-chaos/krkn-ai/pull/603) · [vitessio/vitess#22568](https://github.com/vitessio/vitess/pull/22568) · [vitessio/vitess#22569](https://github.com/vitessio/vitess/pull/22569) · [stratum-mining/stratum#2573](https://github.com/stratum-mining/stratum/pull/2573) · [jaegertracing/jaeger-ui#5070](https://github.com/jaegertracing/jaeger-ui/pull/5070)
+<!-- OSS_END -->
+
+#### Recent writing
+
+<!-- WRITING_START -->
+- [The Worst Bugs in ML Systems Return HTTP 200](https://dev.to/venkateswara_sahu/the-worst-bugs-in-ml-systems-return-http-200-47k0) *(Dec 2026)*
+- [Stop Sending Every PDF Page to OCR: Hybrid Table Extraction with Automated Subtotal Checks in Python](https://dev.to/venkateswara_sahu/stop-sending-every-pdf-page-to-ocr-hybrid-table-extraction-with-automated-subtotal-checks-in-python-3bi8) *(Dec 2026)*
+- [Why cmd /C start Silently Breaks OAuth URLs on Windows in Rust (And Fixing It with ShellExecuteW)](https://dev.to/venkateswara_sahu/why-cmd-c-start-silently-breaks-oauth-urls-on-windows-in-rust-and-fixing-it-with-shellexecutew-44lm) *(Dec 2026)*
+<!-- WRITING_END -->
 
 #### Stack
 
