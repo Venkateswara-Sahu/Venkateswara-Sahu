@@ -21,7 +21,7 @@ Applied AI & ML engineer working on LLM tooling, document extraction, and ML rel
 - **[ryukeicii/Mochy-Desktop#41](https://github.com/ryukeicii/Mochy-Desktop/pull/41)** — fix(windows): open URLs via ShellExecuteW so query parameters aren't split at &
 - **[ryukeicii/Mochy-Desktop#42](https://github.com/ryukeicii/Mochy-Desktop/pull/42)** — feat(desktop): enforce single instance and raise existing window on relaunch
 
-*In review:* [grpc/grpc-go#9746](https://github.com/grpc/grpc-go/pull/9746) · [nats-io/nats-server#9116](https://github.com/nats-io/nats-server/pull/9116) · [vitessio/vitess#22568](https://github.com/vitessio/vitess/pull/22568) · [vitessio/vitess#22569](https://github.com/vitessio/vitess/pull/22569) · [krkn-chaos/krkn-ai#603](https://github.com/krkn-chaos/krkn-ai/pull/603) · [stratum-mining/stratum#2573](https://github.com/stratum-mining/stratum/pull/2573)
+*In review:* [vitessio/vitess#22569](https://github.com/vitessio/vitess/pull/22569) · [marimo-team/marimo#12616](https://github.com/marimo-team/marimo/pull/12616) · [grpc/grpc-go#9746](https://github.com/grpc/grpc-go/pull/9746) · [nats-io/nats-server#9116](https://github.com/nats-io/nats-server/pull/9116) · [vitessio/vitess#22568](https://github.com/vitessio/vitess/pull/22568) · [krkn-chaos/krkn-ai#603](https://github.com/krkn-chaos/krkn-ai/pull/603) · [stratum-mining/stratum#2573](https://github.com/stratum-mining/stratum/pull/2573)
 <!-- OSS_END -->
 
 #### Recent writing
