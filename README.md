@@ -45,9 +45,9 @@ in_review = 10  # Mochy-Desktop · vitess · marimo · grpc-go · nats-server ·
 #### Open source
 
 <!-- OSS_START -->
+- **[Mochy-Desktop#40](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/40)** — fix(windows): make native cargo test compile and pass on Windows
 - **[Mochy-Desktop#41](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/41)** — fix(windows): open URLs via ShellExecuteW so query parameters aren't split at &
 - **[Mochy-Desktop#42](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/42)** — feat(desktop): enforce single instance and raise existing window on relaunch
-- **[Mochy-Desktop#40](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/40)** — fix(windows): make native cargo test compile and pass on Windows
 
 <sub>In review · **Mochy‑Desktop** [#117](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/117) [#118](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/118) [#116](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/116) &nbsp;·&nbsp; **vitess** [#22568](https://github.com/vitessio/vitess/pull/22568) [#22569](https://github.com/vitessio/vitess/pull/22569) &nbsp;·&nbsp; **marimo** [#12616](https://github.com/marimo-team/marimo/pull/12616) &nbsp;·&nbsp; **grpc‑go** [#9746](https://github.com/grpc/grpc-go/pull/9746) &nbsp;·&nbsp; **nats‑server** [#9116](https://github.com/nats-io/nats-server/pull/9116) &nbsp;·&nbsp; **krkn‑ai** [#603](https://github.com/krkn-chaos/krkn-ai/pull/603) &nbsp;·&nbsp; **stratum** [#2573](https://github.com/stratum-mining/stratum/pull/2573)</sub>
 <!-- OSS_END -->
