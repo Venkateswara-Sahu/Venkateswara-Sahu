@@ -21,12 +21,55 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh OSS contributions and Dev.to posts
+      - name: Cache OFL hero fonts
+        uses: actions/cache@v4
+        with:
+          path: /tmp/hero-fonts
+          key: hero-fonts-ofl-v1
+
+      - name: Install hero generator dependencies
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
+
+      - name: Regenerate 52-week living manifold hero
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/generate_hero.py \
+            --out-dir /tmp/live-assets-out \
+            --fonts-dir /tmp/hero-fonts
+
+      - name: Publish hero PNGs to orphan live-assets branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          CHANGED=1
+          if git ls-remote --exit-code --heads "$REMOTE_URL" live-assets >/dev/null 2>&1; then
+            git clone --depth 1 --branch live-assets "$REMOTE_URL" /tmp/live-assets-prev
+            if cmp -s /tmp/live-assets-out/hero-dark.png /tmp/live-assets-prev/hero-dark.png && \
+               cmp -s /tmp/live-assets-out/hero-light.png /tmp/live-assets-prev/hero-light.png; then
+              CHANGED=0
+            fi
+          fi
+          if [ "$CHANGED" -eq 0 ]; then
+            echo "Hero assets unchanged; skipping live-assets push."
+            exit 0
+          fi
+          git init -b live-assets /tmp/live-assets-push
+          cp /tmp/live-assets-out/hero-dark.png /tmp/live-assets-out/hero-light.png /tmp/live-assets-push/
+          git -C /tmp/live-assets-push config user.name "github-actions[bot]"
+          git -C /tmp/live-assets-push config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/live-assets-push add hero-dark.png hero-light.png
+          git -C /tmp/live-assets-push commit -m "chore(assets): regenerate 52-week living manifold hero"
+          git -C /tmp/live-assets-push push --force "$REMOTE_URL" live-assets:refs/heads/live-assets
+
+      - name: Refresh manifest, OSS contributions, and Dev.to posts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_readme.py
 
-      - name: Commit and push if changed
+      - name: Commit and push README if changed
         run: |
           if git diff --quiet README.md; then
             echo "No changes to README.md"
@@ -35,5 +78,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "chore(readme): sync OSS contributions and recent writing"
+          git commit -m "chore(readme): sync manifest, OSS contributions, and recent writing"
           git push

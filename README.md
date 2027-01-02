@@ -1,14 +1,46 @@
-### Venkateswara Sahu
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Venkateswara-Sahu/Venkateswara-Sahu/live-assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Venkateswara-Sahu/Venkateswara-Sahu/live-assets/hero-light.png">
+  <img alt="Venkateswara Sahu — Applied AI & ML Systems (52-Week Living Commit Topology)" src="https://raw.githubusercontent.com/Venkateswara-Sahu/Venkateswara-Sahu/live-assets/hero-dark.png" width="100%">
+</picture>
 
-Applied AI & ML engineer building LLM tooling, document extraction, and ML reliability. Previously GenAI intern at **TransOrg Analytics (Pickl.AI)** (2026) — open to full-time roles in Bengaluru, Hyderabad, Pune, NCR & Remote.
+<p>
+  <samp>
+    <a href="https://www.linkedin.com/in/venkateswara-sahu/">linkedin</a> &nbsp;·&nbsp;
+    <a href="https://dev.to/venkateswara_sahu">dev.to</a> &nbsp;·&nbsp;
+    <a href="https://pypi.org/project/vigil-drift/">pypi</a> &nbsp;·&nbsp;
+    <a href="https://huggingface.co/RiverStead">huggingface</a> &nbsp;·&nbsp;
+    <a href="mailto:venkateswarsahu000@gmail.com">email</a>
+  </samp>
+</p>
 
-#### Selected work
+<!-- MANIFEST_START -->
+```toml
+[engineer]
+prev    = "GenAI Intern · TransOrg Analytics (Pickl.AI), 2026"
+open_to = ["Bengaluru", "Hyderabad", "Pune", "NCR", "Remote"]
+focus   = ["LLM Tooling", "Document Extraction", "ML Reliability", "Systems OSS"]
 
-- **[Table Review](https://github.com/Venkateswara-Sahu/table-review)** — Local-first financial PDF-to-Excel workbench (`~15 ms/pg` digital, live `=SUM()` exports, ~400 tests).
-- **[Vigil](https://github.com/Venkateswara-Sahu/OWADD)** — Label-free ML drift detection & feature attribution on [PyPI](https://pypi.org/project/vigil-drift/) (`98.4% → 3.4%` FPR, `7.6 ms`).
-- **[F1InsightAI](https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot)** — 9-node LangGraph Text-to-SQL over 701k TiDB rows (`39/40` exact, `0.888` MRR@7 · [demo](https://huggingface.co/spaces/RiverStead/Text-to-SQL_RAG_Chatbot)).
-- **[P&ID Intelligence](https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System)** — YOLOv8 + CC-guided Tesseract OCR + NetworkX pipeline for industrial MTOs (`~360s → 7s` OCR).
-- **[CTR Predictor](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer)** — Audited, leak-free Criteo ranking pipeline on ~1M deduplicated rows (`0.7605` ROC AUC, `0.4857` log loss).
+[runtime]
+languages = ["Python", "Go", "Rust", "SQL", "TypeScript"]
+pypi      = "vigil-drift"
+hf_space  = "RiverStead/Text-to-SQL_RAG_Chatbot"
+
+[upstream_oss]
+merged    = 3   # Mochy-Desktop
+in_review = 10  # Mochy-Desktop · vitess · marimo · grpc-go · nats-server · krkn-ai · stratum
+```
+<!-- MANIFEST_END -->
+
+#### Selected systems
+
+| System | Focus | Verified result |
+| :--- | :--- | :--- |
+| **[Table&nbsp;Review](https://github.com/Venkateswara-Sahu/table-review)** | Local-first financial PDF-to-Excel workbench with live =SUM() checks | **~15&nbsp;ms/pg**&nbsp;digital<br>**~400**&nbsp;tests |
+| **[Vigil](https://github.com/Venkateswara-Sahu/OWADD)**<br><sub>[vigil-drift · PyPI](https://pypi.org/project/vigil-drift/)</sub> | Label-free ML concept-drift detection & feature attribution | **98.4%&nbsp;→&nbsp;3.4%**&nbsp;FPR<br>**7.6&nbsp;ms**&nbsp;latency |
+| **[F1InsightAI](https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot)**<br><sub>[live demo](https://huggingface.co/spaces/RiverStead/Text-to-SQL_RAG_Chatbot)</sub> | 9-node LangGraph Text-to-SQL over 701k TiDB rows | **39/40**&nbsp;exact<br>**0.888**&nbsp;MRR@7 |
+| **[P&ID&nbsp;Intelligence](https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System)** | YOLOv8 + CC-guided Tesseract OCR + NetworkX industrial MTOs | **~360s&nbsp;→&nbsp;7s**&nbsp;OCR |
+| **[CTR&nbsp;Predictor](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer)** | Audited, leak-free Criteo ranking on ~1M deduplicated rows | **0.7605**&nbsp;ROC&nbsp;AUC<br>**0.4857**&nbsp;log&nbsp;loss |
 
 #### Open source
 
@@ -23,20 +55,7 @@ Applied AI & ML engineer building LLM tooling, document extraction, and ML relia
 #### Writing
 
 <!-- WRITING_START -->
-- [The Worst Bugs in ML Systems Return HTTP 200](https://dev.to/venkateswara_sahu/the-worst-bugs-in-ml-systems-return-http-200-47k0) &nbsp;·&nbsp; <sub>Dec 2026</sub>
-- [Stop Sending Every PDF Page to OCR: Hybrid Table Extraction with Automated Subtotal Checks in Python](https://dev.to/venkateswara_sahu/stop-sending-every-pdf-page-to-ocr-hybrid-table-extraction-with-automated-subtotal-checks-in-python-3bi8) &nbsp;·&nbsp; <sub>Dec 2026</sub>
-- [Why cmd /C start Silently Breaks OAuth URLs on Windows in Rust (And Fixing It with ShellExecuteW)](https://dev.to/venkateswara_sahu/why-cmd-c-start-silently-breaks-oauth-urls-on-windows-in-rust-and-fixing-it-with-shellexecutew-44lm) &nbsp;·&nbsp; <sub>Dec 2026</sub>
+- <sub>Dec&nbsp;2026</sub> &nbsp;·&nbsp; [The Worst Bugs in ML Systems Return HTTP 200](https://dev.to/venkateswara_sahu/the-worst-bugs-in-ml-systems-return-http-200-47k0)
+- <sub>Dec&nbsp;2026</sub> &nbsp;·&nbsp; [Stop Sending Every PDF Page to OCR: Hybrid Table Extraction with Automated Subtotal Checks in Python](https://dev.to/venkateswara_sahu/stop-sending-every-pdf-page-to-ocr-hybrid-table-extraction-with-automated-subtotal-checks-in-python-3bi8)
+- <sub>Dec&nbsp;2026</sub> &nbsp;·&nbsp; [Why cmd /C start Silently Breaks OAuth URLs on Windows in Rust (And Fixing It with ShellExecuteW)](https://dev.to/venkateswara_sahu/why-cmd-c-start-silently-breaks-oauth-urls-on-windows-in-rust-and-fixing-it-with-shellexecutew-44lm)
 <!-- WRITING_END -->
-
----
-
-<p align="center">
-  <samp>
-    <a href="https://venkateswara-sahu.vercel.app/">portfolio</a> ·
-    <a href="https://www.linkedin.com/in/venkateswara-sahu/">linkedin</a> ·
-    <a href="https://dev.to/venkateswara_sahu">dev.to</a> ·
-    <a href="https://pypi.org/project/vigil-drift/">pypi</a> ·
-    <a href="https://huggingface.co/RiverStead">huggingface</a> ·
-    <a href="mailto:venkateswarsahu000@gmail.com">email</a>
-  </samp>
-</p>
