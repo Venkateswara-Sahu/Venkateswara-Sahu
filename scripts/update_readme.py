@@ -41,19 +41,21 @@ THEMES = {
         "bg": "#ffffff",
         "ink": "#1f2328",
         "sub": "#59636e",
-        "muted": "#6e7781",
-        "faint": "#8c959f",
+        "muted": "#656d76",
+        "faint": "#6e7781",
         "rule": "#d0d7de",
         "rule_soft": "#e5e9ee",
+        "accent": "#cf3a2c",
     },
     "dark": {
         "bg": "#0d1117",
         "ink": "#e6edf3",
-        "sub": "#8b949e",
-        "muted": "#7d8590",
-        "faint": "#6e7681",
+        "sub": "#9198a1",
+        "muted": "#848d97",
+        "faint": "#848d97",
         "rule": "#30363d",
         "rule_soft": "#21262d",
+        "accent": "#e05a4f",
     },
 }
 
@@ -143,7 +145,7 @@ def gh_fetch_telemetry() -> dict:
     weeks = cal["weeks"]
     days = [d for w in weeks for d in w["contributionDays"]]
     last_90 = days[-90:]
-    last_168 = days[-168:]  # 24 weeks
+    last_168 = days[-168:]
 
     last_repo = "—"
     last_date = ""
@@ -195,46 +197,35 @@ def smooth_curve_path(points: list[tuple[float, float]]) -> str:
 
 
 def build_ridgeline_layers(days_168: list[int], mode: str) -> str:
-    """
-    Generate 6 overlapping monochrome topographic ridgelines from 24 weeks of
-    real contribution counts (4 weeks = 28 days per horizon band, smoothed).
-    Each ridge fills with the canvas background to occlude lines behind it.
-    """
+    """Generate 6 overlapping monochrome topographic ridgelines from 24 weeks of real commits."""
     t = THEMES[mode]
     bg = t["bg"]
     ink = t["ink"]
 
-    # Ensure exactly 168 points (pad front with 0 if needed)
     series = ([0] * max(0, 168 - len(days_168))) + days_168[-168:]
 
-    x_start = 436.0
+    x_start = 446.0
     x_end = 838.0
     n_bands = 6
-    band_len = 28  # 4 weeks per band
+    band_len = 28
     base_y_top = 42.0
     band_step = 11.5
     max_amp = 28.0
 
-    # Global soft-log scale so spikes feel sculptural without clipping
     max_val = max(series) if any(series) else 1
-
-    # Opacities step forward cleanly from distant back ridge to foreground ridge
     opacities = (
         [0.10, 0.14, 0.20, 0.26, 0.34, 0.44]
         if mode == "light"
-        else [0.14, 0.19, 0.25, 0.32, 0.40, 0.50]
+        else [0.14, 0.19, 0.25, 0.32, 0.40, 0.52]
     )
     layers: list[str] = []
 
     for b in range(n_bands):
         raw = series[b * band_len : (b + 1) * band_len]
-        # Resample 28 days into 15 smooth architectural control points (2-day windows + subtle kernel)
         smoothed: list[float] = []
         for idx in range(0, band_len, 2):
             window = raw[max(0, idx - 1) : min(band_len, idx + 3)]
-            val = sum(window) / len(window)
-            smoothed.append(val)
-        # Taper cleanly to 0 at far left & slight calm edge on right
+            smoothed.append(sum(window) / len(window))
         smoothed = [0.0, smoothed[0] * 0.35] + smoothed + [smoothed[-1] * 0.4, 0.0]
 
         base_y = base_y_top + b * band_step
@@ -243,11 +234,8 @@ def build_ridgeline_layers(days_168: list[int], mode: str) -> str:
         for i, v in enumerate(smoothed):
             frac = i / (total_pts - 1)
             x = x_start + frac * (x_end - x_start)
-            # Soft taper envelope on the left edge so ridges emerge smoothly
             env = min(1.0, frac / 0.18) * min(1.0, (1.0 - frac) / 0.08)
-            norm = math.log1p(v) / math.log1p(max(max_val * 0.75, 4.0))
-            norm = min(1.0, norm)
-            # Subtle organic baseline whisper (0.6px) so flat weeks remain crisp, never dead
+            norm = min(1.0, math.log1p(v) / math.log1p(max(max_val * 0.75, 4.0)))
             y = base_y - (norm * max_amp * env)
             pts.append((x, y))
 
@@ -266,16 +254,16 @@ def build_ridgeline_layers(days_168: list[int], mode: str) -> str:
 def render_header_svg(telemetry: dict, mode: str) -> str:
     t = THEMES[mode]
     ridges = build_ridgeline_layers(telemetry.get("days_168", []), mode)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 124" width="840" height="124" role="img" aria-label="Venkateswara Sahu — Applied AI &amp; ML Engineer">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 122" width="840" height="122" role="img" aria-label="Venkateswara Sahu — Building verifiable AI systems, document pipelines, and systems OSS">
   <defs>
-    <linearGradient id="ridge-fade-{mode}" x1="436" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ridge-fade-{mode}" x1="446" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="white" stop-opacity="0" />
       <stop offset="16%" stop-color="white" stop-opacity="1" />
       <stop offset="94%" stop-color="white" stop-opacity="1" />
-      <stop offset="100%" stop-color="white" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="white" stop-opacity="0.72" />
     </linearGradient>
     <mask id="ridge-mask-{mode}">
-      <rect x="436" y="0" width="404" height="114" fill="url(#ridge-fade-{mode})" />
+      <rect x="446" y="0" width="394" height="112" fill="url(#ridge-fade-{mode})" />
     </mask>
   </defs>
   <style>
@@ -286,14 +274,14 @@ def render_header_svg(telemetry: dict, mode: str) -> str:
       letter-spacing: -0.03em;
       fill: {t["ink"]};
     }}
-    .role {{
+    .thesis {{
       font-family: {SANS_FONT};
       font-size: 13.5px;
       font-weight: 400;
       letter-spacing: -0.005em;
       fill: {t["sub"]};
     }}
-    .focus {{
+    .cred {{
       font-family: {MONO_FONT};
       font-size: 10px;
       font-weight: 400;
@@ -302,17 +290,24 @@ def render_header_svg(telemetry: dict, mode: str) -> str:
     }}
     .micro {{
       font-family: {MONO_FONT};
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       fill: {t["faint"]};
     }}
     .ridge-live {{
       animation: breathe 10s ease-in-out infinite;
     }}
+    .pulse-dot {{
+      animation: pulse 4.5s ease-in-out infinite;
+    }}
     @keyframes breathe {{
-      0%, 100% {{ stroke-opacity: 0.34; }}
-      50% {{ stroke-opacity: 0.56; }}
+      0%, 100% {{ stroke-opacity: 0.38; }}
+      50% {{ stroke-opacity: 0.60; }}
+    }}
+    @keyframes pulse {{
+      0%, 100% {{ fill-opacity: 0.9; }}
+      50% {{ fill-opacity: 0.35; }}
     }}
   </style>
 
@@ -322,21 +317,24 @@ def render_header_svg(telemetry: dict, mode: str) -> str:
   <line x1="829.5" y1="6.5" x2="839.5" y2="6.5" stroke="{t["rule"]}" stroke-width="1" />
   <line x1="839.5" y1="6.5" x2="839.5" y2="14.5" stroke="{t["rule"]}" stroke-width="1" />
 
-  <!-- Living 24-week contribution ridgeline field -->
+  <!-- Subtle warm live indicator + 24W label -->
+  <circle cx="708" cy="13" r="2.5" fill="{t["accent"]}" class="pulse-dot" />
   <text x="822" y="16" text-anchor="end" class="micro">24W SIGNAL · LIVE</text>
+
+  <!-- Living 24-week contribution ridgeline field -->
   <g mask="url(#ridge-mask-{mode})">
 {ridges}
   </g>
 
-  <!-- Typographic lockup -->
-  <text x="0" y="48" class="name">Venkateswara Sahu</text>
-  <text x="0" y="71" class="role">Applied AI &amp; ML Engineer</text>
-  <text x="0" y="94" class="focus">LLM TOOLING · DOCUMENT EXTRACTION · ML RELIABILITY · SYSTEMS OSS</text>
+  <!-- Additive typographic lockup (complements sidebar instead of repeating it) -->
+  <text x="0" y="47" class="name">Venkateswara Sahu</text>
+  <text x="0" y="70" class="thesis">Building verifiable AI systems, document pipelines &amp; systems OSS.</text>
+  <text x="0" y="93" class="cred">EX-TRANSORG ANALYTICS (GENAI INTERN, 2026) · OPEN TO APPLIED AI / ML</text>
 
   <!-- Precision hairline baseline -->
-  <line x1="0" y1="115.5" x2="840" y2="115.5" stroke="{t["rule"]}" stroke-width="1" />
-  <line x1="0" y1="115.5" x2="46" y2="115.5" stroke="{t["ink"]}" stroke-width="1.5" />
-  <line x1="839.5" y1="111.5" x2="839.5" y2="119.5" stroke="{t["rule"]}" stroke-width="1" />
+  <line x1="0" y1="114.5" x2="840" y2="114.5" stroke="{t["rule"]}" stroke-width="1" />
+  <line x1="0" y1="114.5" x2="46" y2="114.5" stroke="{t["ink"]}" stroke-width="1.5" />
+  <line x1="839.5" y1="110.5" x2="839.5" y2="118.5" stroke="{t["rule"]}" stroke-width="1" />
 </svg>
 """
 
@@ -352,7 +350,6 @@ def render_telemetry_svg(
     last_date = telemetry.get("last_date", "")
     last_label = f"{last_repo} · {last_date}" if last_date else last_repo
 
-    # Build 30-bar micro cadence sparkline (3-day buckets across 90 days)
     days_90 = telemetry.get("days_90", [0] * 90)
     days_90 = ([0] * max(0, 90 - len(days_90))) + days_90[-90:]
     buckets = [sum(days_90[i : i + 3]) for i in range(0, 90, 3)]
@@ -367,11 +364,11 @@ def render_telemetry_svg(
         x = bar_x0 + i * bar_step
         if val <= 0:
             h = 1.5
-            op = 0.20
+            op = 0.22
         else:
             norm = math.log1p(val) / math.log1p(max_b)
             h = 3.0 + norm * (max_h - 3.0)
-            op = 0.35 + norm * 0.55
+            op = 0.38 + norm * 0.54
         y = base_y - h
         bars.append(
             f'  <rect x="{x:.1f}" y="{y:.1f}" width="2" height="{h:.1f}" rx="0.6" fill="{t["ink"]}" fill-opacity="{op:.2f}" />'
@@ -382,9 +379,9 @@ def render_telemetry_svg(
   <style>
     .k {{
       font-family: {MONO_FONT};
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       fill: {t["faint"]};
     }}
     .v {{
@@ -411,23 +408,18 @@ def render_telemetry_svg(
   <line x1="422.5" y1="10" x2="422.5" y2="40" stroke="{t["rule_soft"]}" stroke-width="1" />
   <line x1="658.5" y1="10" x2="658.5" y2="40" stroke="{t["rule_soft"]}" stroke-width="1" />
 
-  <!-- Cell 1 -->
   <text x="16" y="18" class="k">COMMITS · 90D</text>
   <text x="16" y="37" class="v">{sum_90d}</text>
 
-  <!-- Cell 2 -->
   <text x="174" y="18" class="k">OSS MERGED</text>
   <text x="174" y="37" class="v">{merged_count}</text>
 
-  <!-- Cell 3 -->
   <text x="312" y="18" class="k">IN REVIEW</text>
   <text x="312" y="37" class="v">{open_count}</text>
 
-  <!-- Cell 4 -->
   <text x="438" y="18" class="k">LAST SHIPPED</text>
   <text x="438" y="36.5" class="v-sm">{html.escape(last_label)}</text>
 
-  <!-- Cell 5: 90D cadence barcode -->
   <text x="678" y="18" class="k">CADENCE · 90D</text>
 {bars_svg}
 </svg>
@@ -445,9 +437,14 @@ def short_repo_name(full_repo: str) -> str:
     return full_repo.split("/", 1)[-1] if "/" in full_repo else full_repo
 
 
-def escape_html_text(text: str) -> str:
+def non_breaking_name(name: str) -> str:
+    # Replace ASCII hyphen with non-breaking hyphen so repo names never split mid-token
+    return name.replace("-", "\u2011")
+
+
+def escape_md(text: str) -> str:
     cleaned = " ".join((text or "").split())
-    return html.escape(cleaned, quote=False)
+    return cleaned.replace("[", "\\[").replace("]", "\\]")
 
 
 def fetch_oss_data() -> tuple[list[dict], int, list[dict]]:
@@ -463,48 +460,40 @@ def fetch_oss_data() -> tuple[list[dict], int, list[dict]]:
     return merged_items, merged_total, open_items
 
 
-def build_oss_column(
+def build_oss_section(
     merged_items: list[dict], merged_total: int, open_items: list[dict]
 ) -> str:
     lines: list[str] = []
 
-    if merged_items:
-        lines.append("<sub><code>MERGED</code></sub><br />")
-        for item in merged_items[:MAX_MERGED_PRS]:
-            repo = short_repo_name(repo_from_api_url(item.get("repository_url", "")))
-            num = item["number"]
-            url = item["html_url"]
-            title = escape_html_text(item.get("title", ""))
-            lines.append(
-                f'• <a href="{url}"><b>{html.escape(repo)}#{num}</b></a> — {title}<br />'
-            )
+    for item in merged_items[:MAX_MERGED_PRS]:
+        repo = short_repo_name(repo_from_api_url(item.get("repository_url", "")))
+        num = item["number"]
+        url = item["html_url"]
+        title = escape_md(item.get("title", ""))
+        lines.append(f"- **[{repo}#{num}]({url})** — {title}")
 
     if merged_total > len(merged_items[:MAX_MERGED_PRS]):
         merged_q = f"is:pr author:{GITHUB_USER} is:merged -user:{GITHUB_USER} is:public"
         all_merged_url = f"https://github.com/pulls?q={urllib.parse.quote(merged_q)}"
-        lines.append(
-            f'<sub><a href="{all_merged_url}">View all {merged_total} merged PRs →</a></sub><br />'
-        )
+        lines.append(f"- *[View all {merged_total} merged external PRs →]({all_merged_url})*")
 
     if open_items:
-        if lines:
-            lines.append("<br />")
         grouped: dict[str, list[str]] = {}
         for item in open_items[:MAX_OPEN_PRS]:
-            repo = short_repo_name(repo_from_api_url(item.get("repository_url", "")))
+            repo = non_breaking_name(
+                short_repo_name(repo_from_api_url(item.get("repository_url", "")))
+            )
             num = item["number"]
             url = item["html_url"]
-            grouped.setdefault(repo, []).append(f'<a href="{url}">#{num}</a>')
+            grouped.setdefault(repo, []).append(f"[#{num}]({url})")
 
-        segments = [
-            f"<code>{html.escape(repo)}</code> {' '.join(prs)}"
-            for repo, prs in grouped.items()
-        ]
-        lines.append("<sub><code>IN REVIEW</code></sub><br />")
-        lines.append("<sub>" + " · ".join(segments) + "</sub>")
+        segments = [f"**{repo}** {' '.join(prs)}" for repo, prs in grouped.items()]
+        if lines:
+            lines.append("")
+        lines.append("<sub>In review · " + " &nbsp;·&nbsp; ".join(segments) + "</sub>")
 
     if not lines:
-        return "<sub>No public external pull requests found yet.</sub>"
+        return "_No public external pull requests found yet._"
 
     return "\n".join(lines)
 
@@ -519,7 +508,7 @@ def format_month_year(iso_date: str) -> str:
         return iso_date[:10]
 
 
-def build_writing_column() -> str:
+def build_writing_section() -> str:
     params = urllib.parse.urlencode(
         {"username": DEVTO_USER, "per_page": str(MAX_ARTICLES)}
     )
@@ -529,15 +518,15 @@ def build_writing_column() -> str:
         raise RuntimeError(f"Unexpected Dev.to response type: {type(articles)}")
 
     if not articles:
-        return "<sub>No published articles found yet.</sub>"
+        return "_No published articles found yet._"
 
-    lines: list[str] = ["<sub><code>DEV.TO</code></sub><br />"]
+    lines: list[str] = []
     for art in articles[:MAX_ARTICLES]:
-        title = escape_html_text(art.get("title", ""))
+        title = escape_md(art.get("title", ""))
         art_url = art.get("url", "")
         pub = format_month_year(art.get("published_at", ""))
-        date_tag = f"<code>{html.escape(pub)}</code> " if pub else ""
-        lines.append(f'• {date_tag}<a href="{art_url}">{title}</a><br />')
+        suffix = f" &nbsp;·&nbsp; <sub>{pub}</sub>" if pub else ""
+        lines.append(f"- [{title}]({art_url}){suffix}")
 
     return "\n".join(lines)
 
@@ -572,7 +561,6 @@ def main() -> int:
     except (urllib.error.URLError, RuntimeError, KeyError) as exc:
         print(f"Warning: failed to fetch OSS PRs ({exc}).", file=sys.stderr)
 
-    # Regenerate living SVGs if GraphQL telemetry succeeds
     try:
         telemetry = gh_fetch_telemetry()
         ASSETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -593,24 +581,23 @@ def main() -> int:
     except (urllib.error.URLError, RuntimeError, KeyError) as exc:
         print(f"Warning: failed to refresh telemetry SVGs ({exc}).", file=sys.stderr)
 
-    # Update README blocks
     if README_PATH.exists():
         original = README_PATH.read_text(encoding="utf-8")
         updated = original
 
         if oss_ok:
             try:
-                oss_html = build_oss_column(merged_items, merged_total, open_items)
+                oss_md = build_oss_section(merged_items, merged_total, open_items)
                 updated = replace_block(
-                    updated, "<!-- OSS_START -->", "<!-- OSS_END -->", oss_html
+                    updated, "<!-- OSS_START -->", "<!-- OSS_END -->", oss_md
                 )
             except ValueError as exc:
                 print(f"Warning: {exc}", file=sys.stderr)
 
         try:
-            writing_html = build_writing_column()
+            writing_md = build_writing_section()
             updated = replace_block(
-                updated, "<!-- WRITING_START -->", "<!-- WRITING_END -->", writing_html
+                updated, "<!-- WRITING_START -->", "<!-- WRITING_END -->", writing_md
             )
         except (urllib.error.URLError, RuntimeError, KeyError, ValueError) as exc:
             print(f"Warning: failed to refresh Writing section ({exc}).", file=sys.stderr)

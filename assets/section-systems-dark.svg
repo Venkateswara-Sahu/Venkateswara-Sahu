@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 24" width="840" height="24" role="img" aria-label="01 Selected Systems">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 24" width="840" height="24" role="img" aria-label="01 SELECTED SYSTEMS">
   <style>
-    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; fill: #6e7681; }
+    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; fill: #848d97; }
     .lbl { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; fill: #e6edf3; }
-    .tag { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 400; letter-spacing: 0.1em; fill: #6e7681; }
+    .tag { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; fill: #848d97; }
   </style>
   <text x="0" y="16" class="idx">01</text>
   <text x="24" y="16" class="lbl">SELECTED SYSTEMS</text>
-  <line x1="164" y1="12.5" x2="764" y2="12.5" stroke="#30363d" stroke-width="1" />
+  <line x1="164" y1="12.5" x2="760" y2="12.5" stroke="#30363d" stroke-width="1" />
   <text x="840" y="16" text-anchor="end" class="tag">5 VERIFIED</text>
 </svg>

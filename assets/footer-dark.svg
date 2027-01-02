@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 28" width="840" height="28" role="img" aria-label="Venkateswara Sahu — Open to Applied AI, ML, and GenAI roles">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 28" width="840" height="28" role="img" aria-label="Open to Applied AI, ML, and GenAI roles — Bengaluru, Hyderabad, Pune, NCR, Remote">
   <style>
     .meta {
       font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace;
       font-size: 9.5px;
-      font-weight: 400;
+      font-weight: 500;
       letter-spacing: 0.1em;
-      fill: #6e7681;
+      fill: #848d97;
     }
   </style>
-  <line x1="0" y1="4" x2="840" y2="4" stroke="#30363d" stroke-width="1" />
-  <line x1="0" y1="4" x2="24" y2="4" stroke="#e6edf3" stroke-width="1.5" />
+  <line x1="0" y1="4.5" x2="840" y2="4.5" stroke="#30363d" stroke-width="1" />
+  <line x1="0" y1="4.5" x2="24" y2="4.5" stroke="#e6edf3" stroke-width="1.5" />
   <text x="0" y="21" class="meta">OPEN TO APPLIED AI / ML / GENAI ROLES</text>
   <text x="840" y="21" text-anchor="end" class="meta">BENGALURU · HYDERABAD · PUNE · NCR · REMOTE</text>
 </svg>
