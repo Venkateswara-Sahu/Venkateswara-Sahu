@@ -1,6 +1,6 @@
 ### Venkateswara Sahu
 
-Applied AI & ML engineer working on LLM tooling, document extraction, and ML reliability. Previously Generative AI intern at **TransOrg Analytics (Pickl.AI)** (Jan–May 2026) — open to full-time Applied AI / ML roles across Bengaluru, Hyderabad, Pune, NCR & Remote.
+Applied AI & ML engineer building LLM tooling, document extraction, and ML reliability. Previously GenAI intern at **TransOrg Analytics (Pickl.AI)** (2026) — open to full-time roles in Bengaluru, Hyderabad, Pune, NCR & Remote.
 
 #### Selected work
 
