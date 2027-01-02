@@ -32,7 +32,7 @@
   <line x1="658.5" y1="10" x2="658.5" y2="40" stroke="#e5e9ee" stroke-width="1" />
 
   <text x="16" y="18" class="k">COMMITS · 90D</text>
-  <text x="16" y="37" class="v">189</text>
+  <text x="16" y="37" class="v">190</text>
 
   <text x="174" y="18" class="k">OSS MERGED</text>
   <text x="174" y="37" class="v">3</text>
@@ -73,5 +73,5 @@
   <rect x="805.4" y="29.4" width="2" height="9.6" rx="0.6" fill="#1f2328" fill-opacity="0.65" />
   <rect x="810.3" y="23.8" width="2" height="15.2" rx="0.6" fill="#1f2328" fill-opacity="0.89" />
   <rect x="815.2" y="27.2" width="2" height="11.8" rx="0.6" fill="#1f2328" fill-opacity="0.74" />
-  <rect x="820.1" y="25.9" width="2" height="13.1" rx="0.6" fill="#1f2328" fill-opacity="0.80" />
+  <rect x="820.1" y="25.6" width="2" height="13.4" rx="0.6" fill="#1f2328" fill-opacity="0.81" />
 </svg>

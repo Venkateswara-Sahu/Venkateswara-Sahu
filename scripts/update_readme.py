@@ -318,7 +318,7 @@ def render_header_svg(telemetry: dict, mode: str) -> str:
   <line x1="839.5" y1="6.5" x2="839.5" y2="14.5" stroke="{t["rule"]}" stroke-width="1" />
 
   <!-- Subtle warm live indicator + 24W label -->
-  <circle cx="708" cy="13" r="2.5" fill="{t["accent"]}" class="pulse-dot" />
+  <circle cx="700" cy="13" r="2.5" fill="{t["accent"]}" class="pulse-dot" />
   <text x="822" y="16" text-anchor="end" class="micro">24W SIGNAL · LIVE</text>
 
   <!-- Living 24-week contribution ridgeline field -->
