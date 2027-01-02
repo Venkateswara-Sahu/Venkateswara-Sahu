@@ -116,7 +116,7 @@ def build_manifest_section(merged_resp: dict, open_resp: dict) -> str:
             'focus   = ["LLM Tooling", "Document Extraction", "ML Reliability", "Systems OSS"]',
             "",
             "[runtime]",
-            'languages = ["Python", "Go", "Rust", "SQL", "TypeScript"]',
+            'languages = ["Python", "SQL", "TypeScript", "Lua"]',
             'pypi      = "vigil-drift"',
             'hf_space  = "RiverStead/Text-to-SQL_RAG_Chatbot"',
             "",
