@@ -1,14 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 134" width="415" height="134" role="img" aria-label="03 F1InsightAI — 39/40 (97.5%) · 0.888 MRR@7">
+  <defs>
+    <linearGradient id="bg-card-03-light" x1="0" y1="0" x2="0" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f9f8f5" />
+    </linearGradient>
+    <radialGradient id="gl-card-03-light" cx="355" cy="58" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b37828" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#b37828" stop-opacity="0" />
+    </radialGradient>
+  </defs>
   <style>
-    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.08em; fill: #6e7781; }
-    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; fill: #1f2328; }
-    .desc { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #59636e; }
-    .metric { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 500; fill: #1f2328; }
+    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; fill: #b37828; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; fill: #1c1e21; }
+    .desc { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #575e66; }
+    .metric { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 500; fill: #1c1e21; }
     .tag { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.1em; fill: #6e7781; }
     .arrow { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; fill: #6e7781; }
   </style>
 
-  <rect x="0.5" y="0.5" width="414" height="133" rx="6" fill="none" stroke="#d0d7de" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="414" height="133" rx="6" fill="url(#bg-card-03-light)" stroke="#d5d8dc" stroke-width="1" />
+  <rect x="1" y="1" width="413" height="132" rx="5.5" fill="url(#gl-card-03-light)" />
+  <line x1="8" y1="1.5" x2="407" y2="1.5" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1" />
 
   <text x="16" y="26" class="idx">03</text>
   <text x="38" y="26.5" class="title">F1InsightAI</text>
@@ -18,21 +30,25 @@
   <text x="16" y="68" class="desc">FAISS retrieval, SQL guards &amp; error retries.</text>
 
   <g>
+    <!-- Forward chain -->
     <line x1="311" y1="53" x2="329" y2="53" stroke="#656d76" stroke-width="0.95" />
     <line x1="339" y1="53" x2="357" y2="53" stroke="#656d76" stroke-width="0.95" />
     <line x1="367" y1="53" x2="385" y2="53" stroke="#656d76" stroke-width="0.95" />
-    <path d="M 334 48 L 334 37 L 362 37 L 362 48" fill="none" stroke="#d0d7de" stroke-width="0.9" />
-    <path d="M 390 58 C 390 77, 362 77, 362 59" fill="none" stroke="#1f2328" stroke-width="0.95" stroke-dasharray="2.5 2" stroke-opacity="0.75" />
-    <polyline points="359.5,62 362,58.5 364.5,62" fill="none" stroke="#1f2328" stroke-width="0.9" stroke-opacity="0.75" />
+    <!-- Schema retrieval branch -->
+    <path d="M 334 48 L 334 37 L 362 37 L 362 48" fill="none" stroke="#d5d8dc" stroke-width="0.9" />
+    <!-- Error-guided retry loop in vermilion -->
+    <path d="M 390 58 C 390 77, 362 77, 362 59" fill="none" stroke="#c93b2b" stroke-width="1.05" stroke-dasharray="2.5 2" />
+    <polyline points="359.5,62 362,58.5 364.5,62" fill="none" stroke="#c93b2b" stroke-width="1" />
+    <!-- Nodes -->
     <circle cx="306" cy="53" r="4.5" fill="#ffffff" stroke="#656d76" stroke-width="1" />
-    <circle cx="334" cy="53" r="4.5" fill="#ffffff" stroke="#1f2328" stroke-width="1.1" />
-    <rect x="343" y="33" width="10" height="8" rx="1.5" fill="#ffffff" stroke="#656d76" stroke-width="0.95" />
-    <circle cx="362" cy="53" r="5" fill="#1f2328" fill-opacity="0.14" stroke="#1f2328" stroke-width="1.2" />
-    <circle cx="390" cy="53" r="4.5" fill="#1f2328" fill-opacity="0.86" />
-    <text x="376" y="85" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#6e7781" letter-spacing="0.08em">RETRY</text>
+    <circle cx="334" cy="53" r="4.5" fill="#ffffff" stroke="#1c1e21" stroke-width="1.05" />
+    <rect x="343" y="33" width="10" height="8" rx="1.5" fill="#b37828" fill-opacity="0.14" stroke="#b37828" stroke-width="0.95" />
+    <circle cx="362" cy="53" r="5" fill="#1c1e21" fill-opacity="0.10" stroke="#1c1e21" stroke-width="1.15" />
+    <circle cx="390" cy="53" r="4.5" fill="#b37828" fill-opacity="0.92" />
+    <text x="376" y="85" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#c93b2b" letter-spacing="0.08em">RETRY</text>
   </g>
 
-  <line x1="16" y1="98.5" x2="399" y2="98.5" stroke="#e5e9ee" stroke-width="1" />
+  <line x1="16" y1="98.5" x2="399" y2="98.5" stroke="#e8eaed" stroke-width="1" />
   <text x="16" y="118" class="metric">39/40 (97.5%) · 0.888 MRR@7</text>
   <text x="399" y="117.5" text-anchor="end" class="tag">LANGGRAPH</text>
 </svg>

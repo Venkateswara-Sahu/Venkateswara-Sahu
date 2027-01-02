@@ -1,39 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 94" width="840" height="94" role="img" aria-label="05 CTR Predictor — 0.7605 ROC AUC, 0.4857 log loss">
+  <defs>
+    <linearGradient id="bg-c5-light" x1="0" y1="0" x2="0" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f9f8f5" />
+    </linearGradient>
+    <radialGradient id="gl-c5-light" cx="585" cy="48" r="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b37828" stop-opacity="0.035" />
+      <stop offset="100%" stop-color="#b37828" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="roc-fill-light" x1="0" y1="22" x2="0" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b37828" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#b37828" stop-opacity="0.01" />
+    </linearGradient>
+  </defs>
   <style>
-    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.08em; fill: #6e7781; }
-    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; fill: #1f2328; }
-    .desc { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #59636e; }
-    .metric { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; fill: #1f2328; }
-    .mlbl { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.1em; fill: #6e7781; }
+    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; fill: #b37828; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; fill: #1c1e21; }
+    .desc { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #575e66; }
+    .metric { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; fill: #1c1e21; }
+    .mlbl { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.1em; fill: #b37828; }
+    .mlbl-muted { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.1em; fill: #6e7781; }
     .tag { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.1em; fill: #6e7781; }
     .arrow { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; fill: #6e7781; }
   </style>
 
-  <rect x="0.5" y="0.5" width="839" height="93" rx="6" fill="none" stroke="#d0d7de" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="839" height="93" rx="6" fill="url(#bg-c5-light)" stroke="#d5d8dc" stroke-width="1" />
+  <rect x="1" y="1" width="838" height="92" rx="5.5" fill="url(#gl-c5-light)" />
+  <line x1="8" y1="1.5" x2="832" y2="1.5" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1" />
 
   <text x="16" y="27" class="idx">05</text>
   <text x="38" y="27.5" class="title">CTR Predictor</text>
   <text x="16" y="50" class="desc">Audited, leak-free 123-feature Criteo click-prediction pipeline on ~1M deduplicated rows.</text>
   <text x="16" y="74" class="tag">LIGHTGBM · FLASK · BOOTSTRAP-AUDITED BENCHMARK</text>
 
-  <line x1="518.5" y1="16" x2="518.5" y2="78" stroke="#e5e9ee" stroke-width="1" />
+  <line x1="518.5" y1="16" x2="518.5" y2="78" stroke="#e8eaed" stroke-width="1" />
 
   <g>
-    <line x1="540" y1="74" x2="626" y2="74" stroke="#d0d7de" stroke-width="0.9" />
-    <line x1="540" y1="20" x2="540" y2="74" stroke="#d0d7de" stroke-width="0.9" />
+    <line x1="540" y1="74" x2="626" y2="74" stroke="#d5d8dc" stroke-width="0.9" />
+    <line x1="540" y1="20" x2="540" y2="74" stroke="#d5d8dc" stroke-width="0.9" />
     <line x1="540" y1="74" x2="624" y2="22" stroke="#656d76" stroke-width="0.85" stroke-dasharray="2.5 2" stroke-opacity="0.55" />
-    <path d="M 540 74 C 546 42, 566 26, 624 22 L 624 74 Z" fill="#1f2328" fill-opacity="0.06" />
-    <path d="M 540 74 C 546 42, 566 26, 624 22" fill="none" stroke="#1f2328" stroke-width="1.25" stroke-opacity="0.88" />
-    <circle cx="561" cy="36" r="2.2" fill="#1f2328" />
+    <path d="M 540 74 C 546 42, 566 26, 624 22 L 624 74 Z" fill="url(#roc-fill-light)" />
+    <path d="M 540 74 C 546 42, 566 26, 624 22" fill="none" stroke="#b37828" stroke-width="1.35" />
+    <circle cx="561" cy="36" r="2.5" fill="#c93b2b" />
     <text x="625" y="69" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="8" fill="#6e7781" letter-spacing="0.06em">ROC</text>
   </g>
 
-  <line x1="648.5" y1="16" x2="648.5" y2="78" stroke="#e5e9ee" stroke-width="1" />
+  <line x1="648.5" y1="16" x2="648.5" y2="78" stroke="#e8eaed" stroke-width="1" />
 
   <text x="666" y="31" class="mlbl">ROC AUC</text>
   <text x="666" y="48" class="metric">0.7605</text>
 
-  <text x="666" y="64" class="mlbl">LOG LOSS</text>
+  <text x="666" y="64" class="mlbl-muted">LOG LOSS</text>
   <text x="666" y="80" class="metric">0.4857</text>
 
   <text x="824" y="26" text-anchor="end" class="arrow">↗</text>

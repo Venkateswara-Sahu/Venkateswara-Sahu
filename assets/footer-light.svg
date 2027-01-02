@@ -8,8 +8,9 @@
       fill: #6e7781;
     }
   </style>
-  <line x1="0" y1="4.5" x2="840" y2="4.5" stroke="#d0d7de" stroke-width="1" />
-  <line x1="0" y1="4.5" x2="24" y2="4.5" stroke="#1f2328" stroke-width="1.5" />
+  <line x1="0" y1="4.5" x2="840" y2="4.5" stroke="#d5d8dc" stroke-width="1" />
+  <line x1="0" y1="4.5" x2="26" y2="4.5" stroke="#c93b2b" stroke-width="1.75" />
+  <line x1="30" y1="4.5" x2="38" y2="4.5" stroke="#b37828" stroke-width="1.75" />
   <text x="0" y="21" class="meta">OPEN TO APPLIED AI / ML / GENAI ROLES</text>
   <text x="840" y="21" text-anchor="end" class="meta">BENGALURU · HYDERABAD · PUNE · NCR · REMOTE</text>
 </svg>

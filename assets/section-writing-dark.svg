@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 24" width="840" height="24" role="img" aria-label="03 WRITING">
   <style>
-    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; fill: #848d97; }
-    .lbl { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; fill: #e6edf3; }
+    .idx { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; fill: #d8a158; }
+    .lbl { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; fill: #edf0f5; }
     .tag { font-family: ui-monospace, 'SFMono-Regular', 'JetBrainsMono Nerd Font Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; fill: #848d97; }
   </style>
   <text x="0" y="16" class="idx">03</text>
   <text x="24" y="16" class="lbl">WRITING</text>
-  <line x1="96" y1="12.5" x2="782" y2="12.5" stroke="#30363d" stroke-width="1" />
+  <line x1="96" y1="12.5" x2="782" y2="12.5" stroke="#2a313b" stroke-width="1" />
   <text x="840" y="16" text-anchor="end" class="tag">DEV.TO</text>
 </svg>
