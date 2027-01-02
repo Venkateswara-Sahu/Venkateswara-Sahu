@@ -19,7 +19,7 @@ from pathlib import Path
 GITHUB_USER = os.environ.get("PROFILE_GITHUB_USER", "Venkateswara-Sahu")
 DEVTO_USER = os.environ.get("PROFILE_DEVTO_USER", "venkateswara_sahu")
 MAX_MERGED_PRS = int(os.environ.get("PROFILE_MAX_MERGED_PRS", "8"))
-MAX_OPEN_PRS = int(os.environ.get("PROFILE_MAX_OPEN_PRS", "8"))
+MAX_OPEN_PRS = int(os.environ.get("PROFILE_MAX_OPEN_PRS", "12"))
 MAX_ARTICLES = int(os.environ.get("PROFILE_MAX_ARTICLES", "5"))
 README_PATH = Path(__file__).resolve().parent.parent / "README.md"
 
@@ -59,10 +59,14 @@ def repo_from_api_url(repository_url: str) -> str:
     return repository_url
 
 
-def escape_md(text: str) -> str:
-    # Keep titles readable while avoiding broken Markdown links/formatting
+def short_repo_name(full_repo: str) -> str:
+    return full_repo.split("/", 1)[-1] if "/" in full_repo else full_repo
+
+
+def escape_md_cell(text: str) -> str:
+    # Keep titles readable while avoiding broken Markdown tables or links
     cleaned = " ".join((text or "").split())
-    cleaned = cleaned.replace("[", "\\[").replace("]", "\\]")
+    cleaned = cleaned.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
     return cleaned
 
 
@@ -77,36 +81,42 @@ def build_oss_section() -> str:
     merged_total = merged_resp.get("total_count", len(merged_items))
     open_items = open_resp.get("items", [])
 
-    lines: list[str] = []
+    blocks: list[str] = []
 
-    for item in merged_items[:MAX_MERGED_PRS]:
-        repo = repo_from_api_url(item.get("repository_url", ""))
-        num = item["number"]
-        url = item["html_url"]
-        title = escape_md(item.get("title", ""))
-        lines.append(f"- **[{repo}#{num}]({url})** — {title}")
+    if merged_items:
+        rows = [
+            "| Pull Request | Summary | Status |",
+            "| :--- | :--- | :--- |",
+        ]
+        for item in merged_items[:MAX_MERGED_PRS]:
+            repo = repo_from_api_url(item.get("repository_url", ""))
+            num = item["number"]
+            url = item["html_url"]
+            title = escape_md_cell(item.get("title", ""))
+            rows.append(f"| **[{repo}#{num}]({url})** | {title} | `merged` |")
+        blocks.append("\n".join(rows))
 
     if merged_total > len(merged_items[:MAX_MERGED_PRS]):
         all_merged_url = (
             f"https://github.com/pulls?q={urllib.parse.quote(merged_q)}"
         )
-        lines.append(f"- *[View all {merged_total} merged external PRs →]({all_merged_url})*")
+        blocks.append(f"<sub>[View all {merged_total} merged external PRs →]({all_merged_url})</sub>")
 
     if open_items:
-        if lines:
-            lines.append("")
-        links = []
+        grouped: dict[str, list[str]] = {}
         for item in open_items[:MAX_OPEN_PRS]:
-            repo = repo_from_api_url(item.get("repository_url", ""))
+            repo = short_repo_name(repo_from_api_url(item.get("repository_url", "")))
             num = item["number"]
             url = item["html_url"]
-            links.append(f"[{repo}#{num}]({url})")
-        lines.append("*In review:* " + " · ".join(links))
+            grouped.setdefault(repo, []).append(f"[#{num}]({url})")
 
-    if not lines:
+        segments = [f"`{repo}` {' '.join(prs)}" for repo, prs in grouped.items()]
+        blocks.append("<sub>**In review** — " + " · ".join(segments) + "</sub>")
+
+    if not blocks:
         return "_No public external pull requests found yet._"
 
-    return "\n".join(lines)
+    return "\n\n".join(blocks)
 
 
 def format_month_year(iso_date: str) -> str:
@@ -128,18 +138,21 @@ def build_writing_section() -> str:
     if not isinstance(articles, list):
         raise RuntimeError(f"Unexpected Dev.to response type: {type(articles)}")
 
-    lines: list[str] = []
-    for art in articles[:MAX_ARTICLES]:
-        title = escape_md(art.get("title", ""))
-        art_url = art.get("url", "")
-        pub = format_month_year(art.get("published_at", ""))
-        suffix = f" *({pub})*" if pub else ""
-        lines.append(f"- [{title}]({art_url}){suffix}")
-
-    if not lines:
+    if not articles:
         return "_No published articles found yet._"
 
-    return "\n".join(lines)
+    rows = [
+        "| Date | Article |",
+        "| :--- | :--- |",
+    ]
+    for art in articles[:MAX_ARTICLES]:
+        title = escape_md_cell(art.get("title", ""))
+        art_url = art.get("url", "")
+        pub = format_month_year(art.get("published_at", ""))
+        date_cell = f"`{pub}`" if pub else "—"
+        rows.append(f"| {date_cell} | [{title}]({art_url}) |")
+
+    return "\n".join(rows)
 
 
 def replace_block(content: str, start_marker: str, end_marker: str, body: str) -> str:
