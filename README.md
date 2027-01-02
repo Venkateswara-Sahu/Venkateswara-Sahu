@@ -4,10 +4,26 @@
   <img alt="Venkateswara Sahu — Applied AI & ML Engineer" src="./assets/header-light.svg" width="100%" />
 </picture>
 
-Previously Generative AI intern at **TransOrg Analytics (Pickl.AI)** (Jan–May 2026).
+<p>
+  <samp>
+    <a href="https://venkateswara-sahu.vercel.app/">portfolio</a> ·
+    <a href="https://www.linkedin.com/in/venkateswara-sahu/">linkedin</a> ·
+    <a href="https://dev.to/venkateswara_sahu">dev.to</a> ·
+    <a href="https://pypi.org/project/vigil-drift/">pypi</a> ·
+    <a href="https://huggingface.co/RiverStead">huggingface</a> ·
+    <a href="mailto:venkateswarsahu000@gmail.com">email</a>
+  </samp>
+  <br />
+  <sub>Previously Generative AI intern at <b>TransOrg Analytics (Pickl.AI)</b> (Jan–May 2026).</sub>
+</p>
 
-[Portfolio](https://venkateswara-sahu.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/venkateswara-sahu/) · [Dev.to](https://dev.to/venkateswara_sahu) · [PyPI](https://pypi.org/project/vigil-drift/) · [Hugging Face](https://huggingface.co/RiverStead) · [Email](mailto:venkateswarsahu000@gmail.com)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+  <img alt="Live 90-day GitHub activity telemetry" src="./assets/telemetry-light.svg" width="100%" />
+</picture>
 
+<br />
 <br />
 
 <picture>
@@ -16,61 +32,66 @@ Previously Generative AI intern at **TransOrg Analytics (Pickl.AI)** (Jan–May 
   <img alt="01 — Selected Systems" src="./assets/section-systems-light.svg" width="100%" />
 </picture>
 
-| System | Scope & Architecture | Verified Result |
-| :--- | :--- | :--- |
-| **[Table Review](https://github.com/Venkateswara-Sahu/table-review)**<br><sub>[write-up](https://venkateswara-sahu.vercel.app/work/table-review)</sub> | Local-first financial PDF-to-Excel workbench. Native fast path + warm Docling/RapidOCR worker or opt-in VLM, subtotal checks, and live `=SUM()` exports. | `~15 ms/pg` digital<br>`~400` automated tests |
-| **[Vigil](https://github.com/Venkateswara-Sahu/OWADD)** `vigil-drift`<br><sub>[PyPI](https://pypi.org/project/vigil-drift/) · [docs](https://venkateswara-sahu.github.io/OWADD/) · [write-up](https://venkateswara-sahu.vercel.app/work/vigil)</sub> | Label-free ML drift detection and root-cause feature attribution with FastAPI, Kafka, and Airflow integrations. | `98.4% → 3.4%` FPR<br>`65% → 95%` Recall@3 · `7.6 ms` |
-| **[F1InsightAI](https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot)**<br><sub>[demo](https://huggingface.co/spaces/RiverStead/Text-to-SQL_RAG_Chatbot) · [write-up](https://venkateswara-sahu.vercel.app/work/f1insightai)</sub> | 9-node LangGraph Text-to-SQL over 701k Formula 1 rows across 14 TiDB Cloud tables, with read-only SQL guards and error-guided retries. | `39/40 (97.5%)` exact<br>`0.678 → 0.888` MRR@7 |
-| **[P&ID Intelligence](https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System)**<br><sub>[write-up](https://venkateswara-sahu.vercel.app/work/pid-intelligence)</sub> | YOLOv8 + OpenCV + CC-guided Tesseract OCR + NetworkX pipeline turning industrial engineering diagrams into structured Excel MTOs. | `~360s → 7s` OCR<br>`271` tests |
-| **[CTR Predictor](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer)**<br><sub>[write-up](https://venkateswara-sahu.vercel.app/work/ctr-predictor) · [benchmark](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer/blob/main/evidence/benchmark.json)</sub> | Audited, leak-free 123-feature Criteo click-prediction pipeline on ~1M deduplicated records (LightGBM, served via Flask). | `0.7605` ROC AUC<br>`0.4857` log loss |
+<p>
+  <a href="https://github.com/Venkateswara-Sahu/table-review"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-01-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-01-light.svg" /><img alt="01 Table Review — ~15 ms/pg, ~400 tests" src="./assets/card-01-light.svg" width="49%" /></picture></a>&nbsp;
+  <a href="https://github.com/Venkateswara-Sahu/OWADD"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-02-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-02-light.svg" /><img alt="02 Vigil (vigil-drift) — 98.4% to 3.4% FPR, 7.6 ms" src="./assets/card-02-light.svg" width="49%" /></picture></a>
+  <br />
+  <a href="https://github.com/Venkateswara-Sahu/AI_Powered_Text-to-SQL_RAG_Chatbot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-03-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-03-light.svg" /><img alt="03 F1InsightAI — 39/40 (97.5%), 0.888 MRR@7" src="./assets/card-03-light.svg" width="49%" /></picture></a>&nbsp;
+  <a href="https://github.com/Venkateswara-Sahu/P-ID-Processing-MTO-Extraction-System"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-04-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-04-light.svg" /><img alt="04 P&ID Intelligence — ~360s to 7s OCR, 271 tests" src="./assets/card-04-light.svg" width="49%" /></picture></a>
+  <br />
+  <a href="https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-05-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-05-light.svg" /><img alt="05 CTR Predictor — 0.7605 ROC AUC, 0.4857 log loss" src="./assets/card-05-light.svg" width="100%" /></picture></a>
+</p>
 
+<sub><samp>artifacts</samp> — [Vigil on PyPI](https://pypi.org/project/vigil-drift/) · [Vigil docs](https://venkateswara-sahu.github.io/OWADD/) · [F1InsightAI demo](https://huggingface.co/spaces/RiverStead/Text-to-SQL_RAG_Chatbot) · [CTR benchmark](https://github.com/Venkateswara-Sahu/CTR_Predictor_and_Scorer/blob/main/evidence/benchmark.json) · [Case studies](https://venkateswara-sahu.vercel.app/)</sub>
+
+<br />
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-oss-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-oss-light.svg" />
-  <img alt="02 — Open Source" src="./assets/section-oss-light.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-dispatch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/section-dispatch-light.svg" />
+  <img alt="02 — Live Dispatch (Open Source & Writing)" src="./assets/section-dispatch-light.svg" width="100%" />
 </picture>
+
+<table>
+<tr>
+<td valign="top" width="53%">
 
 <!-- OSS_START -->
-| Pull Request | Summary | Status |
-| :--- | :--- | :--- |
-| **[The-Mochy-Projects/Mochy-Desktop#41](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/41)** | fix(windows): open URLs via ShellExecuteW so query parameters aren't split at & | `merged` |
-| **[The-Mochy-Projects/Mochy-Desktop#42](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/42)** | feat(desktop): enforce single instance and raise existing window on relaunch | `merged` |
-| **[The-Mochy-Projects/Mochy-Desktop#40](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/40)** | fix(windows): make native cargo test compile and pass on Windows | `merged` |
-
-<sub>**In review** — `Mochy-Desktop` [#117](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/117) [#118](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/118) [#116](https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/116) · `vitess` [#22568](https://github.com/vitessio/vitess/pull/22568) [#22569](https://github.com/vitessio/vitess/pull/22569) · `marimo` [#12616](https://github.com/marimo-team/marimo/pull/12616) · `grpc-go` [#9746](https://github.com/grpc/grpc-go/pull/9746) · `nats-server` [#9116](https://github.com/nats-io/nats-server/pull/9116) · `krkn-ai` [#603](https://github.com/krkn-chaos/krkn-ai/pull/603) · `stratum` [#2573](https://github.com/stratum-mining/stratum/pull/2573)</sub>
+<sub><code>MERGED</code></sub><br />
+• <a href="https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/41"><b>Mochy-Desktop#41</b></a> — fix(windows): open URLs via ShellExecuteW so query parameters aren't split at &amp;<br />
+• <a href="https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/42"><b>Mochy-Desktop#42</b></a> — feat(desktop): enforce single instance and raise existing window on relaunch<br />
+• <a href="https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/40"><b>Mochy-Desktop#40</b></a> — fix(windows): make native cargo test compile and pass on Windows<br />
+<br />
+<sub><code>IN REVIEW</code></sub><br />
+<sub><code>Mochy-Desktop</code> <a href="https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/117">#117</a> <a href="https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/118">#118</a> <a href="https://github.com/The-Mochy-Projects/Mochy-Desktop/pull/116">#116</a> · <code>vitess</code> <a href="https://github.com/vitessio/vitess/pull/22568">#22568</a> <a href="https://github.com/vitessio/vitess/pull/22569">#22569</a> · <code>marimo</code> <a href="https://github.com/marimo-team/marimo/pull/12616">#12616</a> · <code>grpc-go</code> <a href="https://github.com/grpc/grpc-go/pull/9746">#9746</a> · <code>nats-server</code> <a href="https://github.com/nats-io/nats-server/pull/9116">#9116</a> · <code>krkn-ai</code> <a href="https://github.com/krkn-chaos/krkn-ai/pull/603">#603</a> · <code>stratum</code> <a href="https://github.com/stratum-mining/stratum/pull/2573">#2573</a></sub>
 <!-- OSS_END -->
 
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-writing-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-writing-light.svg" />
-  <img alt="03 — Writing" src="./assets/section-writing-light.svg" width="100%" />
-</picture>
+</td>
+<td valign="top" width="47%">
 
 <!-- WRITING_START -->
-| Date | Article |
-| :--- | :--- |
-| `Dec 2026` | [The Worst Bugs in ML Systems Return HTTP 200](https://dev.to/venkateswara_sahu/the-worst-bugs-in-ml-systems-return-http-200-47k0) |
-| `Dec 2026` | [Stop Sending Every PDF Page to OCR: Hybrid Table Extraction with Automated Subtotal Checks in Python](https://dev.to/venkateswara_sahu/stop-sending-every-pdf-page-to-ocr-hybrid-table-extraction-with-automated-subtotal-checks-in-python-3bi8) |
-| `Dec 2026` | [Why cmd /C start Silently Breaks OAuth URLs on Windows in Rust (And Fixing It with ShellExecuteW)](https://dev.to/venkateswara_sahu/why-cmd-c-start-silently-breaks-oauth-urls-on-windows-in-rust-and-fixing-it-with-shellexecutew-44lm) |
+<sub><code>DEV.TO</code></sub><br />
+• <code>Dec 2026</code> <a href="https://dev.to/venkateswara_sahu/the-worst-bugs-in-ml-systems-return-http-200-47k0">The Worst Bugs in ML Systems Return HTTP 200</a><br />
+• <code>Dec 2026</code> <a href="https://dev.to/venkateswara_sahu/stop-sending-every-pdf-page-to-ocr-hybrid-table-extraction-with-automated-subtotal-checks-in-python-3bi8">Stop Sending Every PDF Page to OCR: Hybrid Table Extraction with Automated Subtotal Checks in Python</a><br />
+• <code>Dec 2026</code> <a href="https://dev.to/venkateswara_sahu/why-cmd-c-start-silently-breaks-oauth-urls-on-windows-in-rust-and-fixing-it-with-shellexecutew-44lm">Why cmd /C start Silently Breaks OAuth URLs on Windows in Rust (And Fixing It with ShellExecuteW)</a><br />
 <!-- WRITING_END -->
 
-<br />
+</td>
+</tr>
+</table>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-stack-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-stack-light.svg" />
-  <img alt="04 — Stack" src="./assets/section-stack-light.svg" width="100%" />
-</picture>
+<details>
+<summary><samp>03 · Stack &amp; Tooling</samp></summary>
+<br />
 
 | Domain | Primary Tools |
 | :--- | :--- |
 | **Core ML** | Python · SQL · PyTorch · scikit-learn · LightGBM · XGBoost · SciPy |
 | **AI & Vision** | LangGraph · LangChain · RAG · FAISS · Docling · RapidOCR · YOLOv8 · OpenCV · NetworkX |
 | **Systems & Infra** | FastAPI · Flask · Pydantic · SQLAlchemy · PostgreSQL · TiDB Cloud · Docker · Kafka · Airflow · MLflow · pytest · Playwright |
+
+</details>
 
 <br />
 
